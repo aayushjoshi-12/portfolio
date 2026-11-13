@@ -1,0 +1,90 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.5in,top=0.45in,bottom=0.4in]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{accent}{HTML}{1B3FA0}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.02}
+
+\titleformat{\section}{\bfseries\small\scshape\color{accent}}{}{0pt}{}[\vspace{-5pt}\rule{\linewidth}{0.8pt}]
+\titlespacing*{\section}{0pt}{10pt}{3pt}
+
+\setlist[itemize]{leftmargin=1.1em,itemsep=0.8pt,topsep=1.5pt,parsep=0pt,label=\textbullet}
+
+\newcommand{\role}[4]{%
+  \vspace{5pt}\par\noindent\textbf{#1}, #2 \hfill {\small #3}\par
+  \if\relax\detokenize{#4}\relax\else\vspace{-1pt}{\small\textit{#4}}\par\fi}
+
+\begin{document}
+
+{\LARGE\bfseries Aayush Joshi}\hfill{\small AI systems engineer}\\[2pt]
+{\small Kishangarh, India \;$\cdot$\; 
+\href{mailto:joshiaayush1244@gmail.com}{joshiaayush1244@gmail.com} \;$\cdot$\; 
+\href{https://aayushjoshi.10xdevs.in}{aayushjoshi.10xdevs.in} \;$\cdot$\; 
+\href{https://github.com/aayushjoshi-12}{github.com/aayushjoshi-12} \;$\cdot$\; 
+\href{https://www.linkedin.com/in/aayushjoshi1244}{linkedin.com/in/aayushjoshi1244}}
+
+\vspace{3pt}
+I build AI agents and the infrastructure that keeps them reliable: retrieval, MCP servers and LLM services in Python. Open to full-time roles and freelance work.
+
+\section{Experience}
+\role{Software Consultant}{ThinkAct AI}{Jun 2026 -- Present}{Client engagement: Affiliated Monitoring}
+\begin{itemize}
+  \item Built LLM-backed reporting with PII scrubbing, and a call-recording QA agent.
+  \item Built a tenant-agnostic document-extraction service and a hosted MCP server.
+  \item Wrote deployment tooling for the client's services.
+\end{itemize}
+
+\role{Software Engineer Intern}{ThinkAct AI}{Jun 2025 -- May 2026}{Part of the NVIDIA Inception program}
+\begin{itemize}
+  \item Built multi-tenant RAG services on FastAPI with OpenSearch and pgvector retrieval, and a Neo4j relationship layer.
+  \item Built LangChain and LangGraph agents and MCP servers; processed mortgage documents.
+  \item Deployed on AWS EC2 and S3. Took part in peer code reviews.
+\end{itemize}
+
+\role{Software Engineer Intern}{Dolphant AI}{Apr -- Jun 2025}{Dolphant later became ThinkAct}
+\begin{itemize}
+  \item Built an end-to-end RLHF pipeline with TRL: QLoRA SFT, a human preference-ranking tool, a reward model and PPO.
+  \item Built FastAPI services around the fine-tuned models.
+\end{itemize}
+
+\role{ML Intern}{The Social Purpose Trust}{Feb -- Apr 2025}{}
+\begin{itemize}
+  \item Machine learning for climate and solar work, including the SuryaCalc solar calculator.
+\end{itemize}
+
+\role{Technical Documentation Specialist Intern}{Pragadas Technologies}{Jul -- Aug 2024}{}
+
+\section{Projects}
+\textbf{agent-stack} \hfill {\small Private}\\[-1pt]
+Agent runtime built from first principles: tool loop with limits and deadlines, approvals, sessions, memory, todos, subagents, TUI and Telegram gateways, observability. 429 tests.
+
+\vspace{2pt}
+\textbf{OSINT agent} \hfill {\small \href{https://github.com/aayushjoshi-12/osint-backend}{github.com/aayushjoshi-12/osint-backend}}\\[-1pt]
+Streaming LangGraph agent that drives open-source intelligence tools through one MCP server.
+
+\vspace{2pt}
+\textbf{rag-pipeline} \hfill {\small In progress, private}\\[-1pt]
+Enterprise retrieval pipeline on FastAPI, Celery and Postgres with pgvector.
+
+\section{Hackathons}
+\textbf{Productathon AI 2025}, IIT Roorkee: Spheron track winner (team of three). \\
+\textbf{Innerve X 2026}, AIT Pune: Best Use of Vultr.
+
+\section{Skills}
+\textbf{Strong:} Python, FastAPI, LangChain, LangGraph, MCP, RAG (OpenSearch, pgvector, Chroma), document parsing, Celery, Postgres, Docker, QLoRA, LLM tracing and evals.\\
+\textbf{Working knowledge:} Neo4j, MongoDB, TypeScript, React.
+
+\section{Education}
+\textbf{B.Tech, Computer Science and Engineering}, Gurukula Kangri, Haridwar \hfill {\small Nov 2022 -- May 2026}\\[-1pt]
+{\small CGPA 8.26}
+
+\end{document}
