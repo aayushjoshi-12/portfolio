@@ -1,0 +1,19 @@
+## What it is
+
+A search engine for your own files that runs entirely offline. Point it at folders of text, code, PDFs, Word documents and HTML, and it builds an index you can query from the command line or hand to an AI agent through an MCP server. The repository is private for now, so this page describes it rather than linking it.
+
+## What it does
+
+- **Queries.** BM25 ranking, exact phrases, `AND`/`OR` boolean queries and fuzzy matching for typos, filtered by file type.
+- **An index on disk.** A segmented, memory-mapped index with block-compressed text. Options to drop stored text or word positions shrink a 1 GB corpus's index to about a tenth.
+- **Updates that pay only for what changed.** Updates are content-addressed and use content-defined chunking: a renamed file is re-pointed without being read, an untouched file costs a stat, and an edited file re-indexes only the passages that changed. `docseek watch` keeps the index current.
+- **An optional C++ accelerator.** A BK-tree and postings codec make fuzzy search about 36 times faster and index loading about 5 times faster. Without it, everything still works in pure Python.
+- **For agents.** An MCP server exposes `search`, `stats` and `reindex`, with the same query syntax as the CLI.
+
+## How it is checked
+
+253 tests, benchmarks, and six architecture decision records covering query semantics, the fuzzy BK-tree, the native accelerator, the segmented index and content-addressed updates.
+
+## Why build it
+
+To understand search from the inside: inverted indexes, ranking, and what it takes to keep an index fresh without re-reading everything. The same ideas sit underneath the retrieval in every RAG system I build.

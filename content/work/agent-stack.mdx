@@ -1,21 +1,21 @@
 ## What it is
 
-An agent runtime built from first principles, to understand what production agents actually need beyond a prompt and a list of tools. The repository is private for now, so this page describes it rather than linking it.
+An agent runtime built from first principles, to understand what production agents actually need beyond a prompt and a list of tools. It uses LangChain's model and tool primitives and writes everything around them itself: the loop, state, approvals, history and the front ends.
 
 ## What it does
 
-- A tool loop with step limits and deadlines, so a run cannot spin forever.
-- Approvals: risky tool calls pause for a human decision.
-- Sessions and conversations that persist across runs.
-- Memory and todos the agent can read and update.
-- Subagents for delegated work.
-- Two front ends over the same core: a terminal UI and a Telegram gateway.
-- Observability, so every run can be inspected afterwards.
+- **A tool loop with limits.** Step limits, deadlines and tool timeouts, so a run cannot spin forever. Large tool results become artifacts the agent pages through instead of flooding the context.
+- **Approvals with an auto mode.** Fixed rules decide what they can; a classifier settles the rest from a redacted view of the request; anything still unclear goes to you.
+- **Durable state.** Sessions, memory the agent can read and update, todos, and subagents for delegated work, all in SQLite.
+- **Context engineering.** The context size is estimated and calibrated against what the provider reports. Past 80% of the budget, the conversation is summarised by its own model and the summary is saved in its place, with the files in use re-attached.
+- **History.** Rewind code, the conversation or both; fork a conversation; switch between branches; share a point in a conversation as a reference.
+- **Chat search.** Old conversations are found by full-text search ranked with SQLite FTS5 and BM25.
+- **Three front ends over one core.** A terminal UI, a Telegram bot restricted to its owner, and a web UI on FastAPI with resumable Server-Sent Events and a Next.js front end. Each shows cost per run.
 
 ## How it is checked
 
-The test suite has 429 tests.
+750 tests, with linting and strict type checking, run by a single `make check`. Design decisions are recorded as ADRs, and the repository has six architecture diagrams: moving parts, the run loop, context, approvals, storage and history, and events.
 
 ## Why build it
 
-To understand what an agent needs around the model: deadlines, approvals and durable state. Building the runtime myself is how I learn where those edges are.
+To understand what an agent needs around the model: deadlines, approvals, durable state and a context that stays inside its budget. Building the runtime myself is how I learn where those edges are.

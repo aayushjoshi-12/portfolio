@@ -1,13 +1,22 @@
-## Status: in progress
+## What it is
 
-This is an enterprise retrieval pipeline that I am still building. It is private and unfinished, so I am not showing results or claiming features that do not exist yet.
+A self-hostable retrieval-augmented generation platform. You upload documents and ask questions; answers stream back with inline citations, and every request records its tokens and cost. Most RAG demos stop at "it answered"; this one is built to be run.
 
-## What is in the design
+## How it works
 
-- FastAPI for the service layer, Celery for background work.
-- Postgres with pgvector for retrieval.
-- Written architecture decisions, so each trade-off is on record.
+- **Ingest.** PDF, Word and text files, uploaded or fetched from a link, are parsed in Celery workers. PDFs use their own text layer when they have one, and only scanned pages go to a vision model or OCR. Content-defined chunking means editing a document re-embeds only the chunks that changed.
+- **Retrieval.** Semantic, keyword (BM25) and hybrid search with rank fusion, on Chroma or Postgres with pgvector. A `/search` endpoint returns ranked passages without calling an LLM.
+- **Chat.** Answers stream over Server-Sent Events with citations and sources grouped by document. Guardrails neutralise instructions injected into documents.
+- **Cost and caching.** A three-layer Redis cache (embeddings, retrieval, answers) that fails open if Redis is down; in a laptop benchmark, repeat searches drop from about 50 ms to about 5 ms. A usage dashboard shows spend per day and per model, latency and cache hit rates.
+- **Admin.** JWT login, roles and permissions, revocable API keys, and providers and models that can be changed at runtime from the dashboard.
+
+## How it ships
+
+- Docker Compose on a laptop, and Kubernetes with Kustomize overlays, autoscaling and TLS.
+- v0.1.0 is a tagged release: multi-arch images on GHCR, scanned with Trivy, with an SBOM and a signed attestation.
+- A versioned API with a committed OpenAPI contract and a test that fails on breaking changes.
+- More than 1,500 backend tests, and architecture decisions recorded as ADRs.
 
 ## What comes next
 
-A first version I am willing to evaluate, and then a write-up here with real numbers.
+An evaluation table for the retrieval modes in the README, and a write-up of what building it taught me.

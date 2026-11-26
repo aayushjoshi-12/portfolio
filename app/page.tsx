@@ -23,6 +23,7 @@ export default function Home() {
             <a href={`mailto:${site.email}`} className="label lift box bg-ink px-5 py-3 text-paper">Email Me</a>
             <a href={site.github} className="label lift box px-5 py-3">GitHub</a>
             <a href={site.linkedin} className="label lift box px-5 py-3">LinkedIn</a>
+            <a href="/resume.pdf" className="label lift box px-5 py-3">Resume</a>
           </div>
         </div>
         <div aria-hidden className="settle relative mx-auto aspect-square w-full max-w-md md:col-span-5" style={{ ["--i" as string]: 3 }}>
@@ -125,6 +126,7 @@ export default function Home() {
             <a href={`mailto:${site.email}`} className="label bg-yellow px-5 py-3 font-bold text-[#151515]">{site.email}</a>
             <a href={site.github} className="label border-2 border-paper px-5 py-3">GitHub</a>
             <a href={site.linkedin} className="label border-2 border-paper px-5 py-3">LinkedIn</a>
+            <a href="/resume.pdf" className="label border-2 border-paper px-5 py-3">Resume</a>
           </div>
         </div>
       </section>

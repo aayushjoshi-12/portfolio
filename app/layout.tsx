@@ -54,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav aria-label="Primary" className="flex items-center gap-4 sm:gap-6">
               <Link href="/#work" className="label hidden underline-offset-4 hover:underline sm:inline">Work</Link>
               <Link href="/#experience" className="label hidden underline-offset-4 hover:underline sm:inline">Experience</Link>
+              <a href="/resume.pdf" className="label underline-offset-4 hover:underline">Resume</a>
               <Link href="/#contact" className="label underline-offset-4 hover:underline">Contact</Link>
               <ThemeToggle />
             </nav>

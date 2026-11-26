@@ -1,0 +1,155 @@
+%-------------------------
+% Resume in Latex, Jake Gutierrez's template (MIT)
+% Based off of: https://github.com/sb2nov/resume
+%-------------------------
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeadingNoDate}[1]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+\begin{center}
+    \textbf{\Huge \scshape Aayush Joshi} \\ \vspace{1pt}
+    \small Kishangarh, India $|$ \href{mailto:joshiaayush1244@gmail.com}{\underline{joshiaayush1244@gmail.com}} $|$
+    \href{https://www.linkedin.com/in/aayushjoshi1244/}{\underline{LinkedIn}} $|$
+    \href{https://aayushjoshi.10xdevs.in}{\underline{Portfolio}} $|$
+    \href{https://github.com/aayushjoshi-12}{\underline{GitHub}}
+\end{center}
+
+\section{Experience}
+  \resumeSubHeadingListStart
+  \resumeSubheading
+    {Software Consultant}{Jun 2026 - Present}
+    {ThinkAct AI (client: Affiliated Monitoring)}{New Jersey, USA (Remote)}
+    \resumeItemListStart
+        \resumeItem{Developed a call-recording QA agent: semantic and exact-phrase search, answers cite transcripts.}
+        \resumeItem{Co-developed its ingestion platform: transcript acquisition, embeddings, nightly runs, hybrid search.}
+        \resumeItem{Engineered LLM compliance reports from alarm events, with deterministic checks and PII scrubbing.}
+        \resumeItem{Maintained and extended the team's Claude Code toolkit for Jira, Bitbucket and Confluence.}
+        \resumeItem{Shipped a document-extraction service, a scoped API gateway and Nomad deployment tooling.}
+    \resumeItemListEnd
+  \resumeSubheading
+    {Software Engineer Intern}{Apr 2025 - May 2026}
+    {ThinkAct AI (NVIDIA Inception program)}{New Jersey, USA (Remote)}
+    \resumeItemListStart
+        \resumeItem{Created a LangGraph loan agent so users can query their entire loan information from a chatbot.}
+        \resumeItem{Led development of a multi-tenant RAG service: OpenSearch, pgvector and a Neo4j relationship layer.}
+        \resumeItem{Designed a low-code/no-code platform for building agents: config-defined agents, chat, RAG indexing.}
+        \resumeItem{Co-developed LangGraph mortgage agents (intake, overlay, task recommender) and MCP servers.}
+        \resumeItem{Contributed to mortgage document processing: OCR, categorisation, bank-statement and income extraction.}
+        \resumeItem{Implemented an RLHF pipeline with TRL: QLoRA SFT, preference ranking, a reward model and PPO.}
+    \resumeItemListEnd
+  \resumeSubheading
+    {Machine Learning Intern}{Feb 2025 - Apr 2025}
+    {The Social Purpose Trust}{Remote}
+    \resumeItemListStart
+        \resumeItem{Researched machine learning models for climate and solar-energy work.}
+        \resumeItem{Developed SuryaCalc, a FastAPI solar-quote calculator and the core feature of the Surya Sangam portal.}
+    \resumeItemListEnd
+  \resumeSubheading
+    {Technical Documentation Specialist Intern}{Jul 2024 - Aug 2024}
+    {Pragadas Technologies}{Remote}
+    \resumeItemListStart
+        \resumeItem{Tailored 200+ resumes to Jobscan scores above 75\%, and wrote Python scripts to automate the tailoring.}
+    \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{Projects}
+    \resumeSubHeadingListStart
+    \resumeProjectHeadingNoDate{\textbf{agent-stack} $|$ \emph{Python, LangChain, FastAPI, Next.js, SQLite} $|$ \href{https://github.com/aayushjoshi-12/agent-stack}{\underline{github.com/aayushjoshi-12/agent-stack}}}
+          \resumeItemListStart
+            \resumeItem{Agent runtime built from first principles: tool loop with limits, approvals with an auto-mode classifier, sessions, memory, subagents, context compaction, rewind and branching, chat search, TUI, web and Telegram gateways, cost tracking. 750 tests.}
+          \resumeItemListEnd
+    \resumeProjectHeadingNoDate{\textbf{rag-pipeline} $|$ \emph{FastAPI, Celery, Postgres, pgvector} $|$ \href{https://github.com/aayushjoshi-12/rag-pipeline}{\underline{github.com/aayushjoshi-12/rag-pipeline}}}
+          \resumeItemListStart
+            \resumeItem{Self-hostable RAG: upload documents, get cited answers and per-request token cost. FastAPI, Celery, Postgres/pgvector, Chroma and a React dashboard. 1,500+ tests.}
+            \resumeItem{Runs on Docker Compose or Kubernetes with TLS; v0.1.0 release ships signed multi-arch images, Trivy scans and an SBOM.}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Python, TypeScript} \\
+     \textbf{Frameworks}{: FastAPI, LangChain, LangGraph, MCP, PyTorch, TRL, Celery} \\
+     \textbf{Data}{: PostgreSQL (pgvector), OpenSearch, ChromaDB, Neo4j, MongoDB} \\
+     \textbf{Tools}{: Docker, AWS (EC2, S3), Linux, Git, LLM tracing and evals}
+    }}
+ \end{itemize}
+
+\section{Achievements}
+\begin{itemize}[leftmargin=0.15in, label={}]
+\small{\item{
+\textbf{Innerve X 2026, AIT Pune: Best Use of Vultr} \\
+\textbf{Productathon AI 2025, IIT Roorkee: Spheron Track Winner}
+}}
+\end{itemize}
+
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Gurukula Kangri - CGPA 8.26}{Haridwar, India}
+      {Bachelor of Technology in Computer Science and Engineering}{Nov 2022 - May 2026}
+  \resumeSubHeadingListEnd
+
+\end{document}
